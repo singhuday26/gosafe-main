@@ -11,6 +11,27 @@ import {
 } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
+const buildVerificationRedirectUrl = () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const hashParams = new URLSearchParams(window.location.hash.replace("#", ""));
+
+  const accessToken =
+    urlParams.get("access_token") || hashParams.get("access_token");
+  const refreshToken =
+    urlParams.get("refresh_token") || hashParams.get("refresh_token");
+  const tokenType = urlParams.get("token_type") || hashParams.get("token_type");
+  const verificationType = urlParams.get("type") || hashParams.get("type");
+
+  if (!accessToken || !refreshToken) {
+    return null;
+  }
+
+  const redirectUrl = new URL("/auth/verify", window.location.origin);
+  redirectUrl.hash = `access_token=${encodeURIComponent(accessToken)}&refresh_token=${encodeURIComponent(refreshToken)}&token_type=${encodeURIComponent(tokenType || "bearer")}&type=${encodeURIComponent(verificationType || "signup")}`;
+
+  return redirectUrl.toString();
+};
+
 const LovableRedirectHandler = () => {
   const navigate = useNavigate();
 
@@ -21,32 +42,10 @@ const LovableRedirectHandler = () => {
       currentUrl.includes("lovable.dev") ||
       currentUrl.includes("sandbox.lovable.dev");
 
-    console.log("LovableRedirectHandler - Current URL:", currentUrl);
-    console.log(
-      "LovableRedirectHandler - Is Lovable redirect:",
-      isLovableRedirect
-    );
-
     if (isLovableRedirect) {
-      // Extract any auth tokens from the URL
-      const urlParams = new URLSearchParams(window.location.search);
-      const hashParams = new URLSearchParams(
-        window.location.hash.replace("#", "")
-      );
-
-      const accessToken =
-        urlParams.get("access_token") || hashParams.get("access_token");
-      const refreshToken =
-        urlParams.get("refresh_token") || hashParams.get("refresh_token");
-
-      if (accessToken && refreshToken) {
-        // Redirect to our verification handler with the tokens
-        const localUrl = `http://localhost:8080/auth/verify#access_token=${accessToken}&refresh_token=${refreshToken}&token_type=bearer&type=signup`;
-        console.log(
-          "LovableRedirectHandler - Redirecting to local URL:",
-          localUrl
-        );
-        window.location.href = localUrl;
+      const redirectUrl = buildVerificationRedirectUrl();
+      if (redirectUrl) {
+        window.location.replace(redirectUrl);
       }
     }
   }, []);

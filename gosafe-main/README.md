@@ -64,6 +64,26 @@ This project is built with:
 
 Simply open [Lovable](https://lovable.dev/projects/d647bc6a-93ef-4beb-acfe-9b441093ba5b) and click on Share -> Publish.
 
+### Self-Hosted Deployment Checklist
+
+1. Copy `.env.example` to `.env` (or set these in your hosting platform):
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`
+   - `VITE_SUPABASE_PROJECT_ID`
+   - `VITE_MAPBOX_ACCESS_TOKEN`
+   - `VITE_APP_URL` (must be your real production origin)
+2. Install dependencies:
+```sh
+npm i
+```
+3. Validate quality gates:
+```sh
+npm run lint
+npm test -- --runInBand
+npm run build
+```
+4. Deploy `dist/` to your static host (Netlify, Vercel static output, S3+CloudFront, Nginx, etc.).
+
 ## Can I connect a custom domain to my Lovable project?
 
 Yes, you can!

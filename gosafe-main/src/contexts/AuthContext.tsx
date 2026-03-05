@@ -4,9 +4,41 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { AuthContext, AuthContextType, UserData } from "./AuthContextTypes";
 
+const toUserFriendlyAuthError = (error: unknown) => {
+  const rawMessage =
+    error instanceof Error ? error.message : "An unexpected error occurred";
+
+  if (/failed to fetch|networkerror|network request failed/i.test(rawMessage)) {
+    return "Network error while contacting Supabase. Check your internet/DNS, disable restrictive VPN/firewall rules, and verify VITE_SUPABASE_URL points to an existing Supabase project.";
+  }
+
+  return rawMessage;
+};
+
 // Utility function to get the correct app URL for redirects
 const getAppUrl = () => {
-  return import.meta.env.VITE_APP_URL || window.location.origin;
+  const configuredAppUrl = import.meta.env.VITE_APP_URL?.trim();
+  if (!configuredAppUrl) {
+    return window.location.origin;
+  }
+
+  try {
+    const configuredUrl = new URL(configuredAppUrl);
+    const currentHost = window.location.hostname;
+    const configuredIsLocalhost = ["localhost", "127.0.0.1"].includes(
+      configuredUrl.hostname,
+    );
+    const currentIsLocalhost = ["localhost", "127.0.0.1"].includes(currentHost);
+
+    // Prevent production redirects to localhost when env is misconfigured.
+    if (configuredIsLocalhost && !currentIsLocalhost) {
+      return window.location.origin;
+    }
+
+    return configuredUrl.origin;
+  } catch {
+    return window.location.origin;
+  }
 };
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -53,7 +85,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   useEffect(() => {
-    console.log("AuthProvider: Starting initialization");
     let isMounted = true;
     let authTimeout: NodeJS.Timeout;
 
@@ -61,9 +92,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     const setLoadingTimeout = () => {
       authTimeout = setTimeout(() => {
         if (isMounted) {
-          console.log(
-            "AuthProvider: Loading timeout reached, setting loading to false"
-          );
           setLoading(false);
         }
       }, 5000); // 5 second timeout
@@ -73,8 +101,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(async (event, session) => {
-      console.log("AuthProvider: Auth event:", event, session?.user?.email);
-
       if (!isMounted) return;
 
       if (authTimeout) {
@@ -98,11 +124,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     supabase.auth
       .getSession()
       .then(async ({ data: { session }, error }) => {
-        console.log("AuthProvider: Initial session check", {
-          session: !!session,
-          error,
-        });
-
         if (!isMounted) return;
 
         if (authTimeout) {
@@ -147,21 +168,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   const signUp = async (
     email: string,
     password: string,
-    userData?: UserData
+    userData?: UserData,
   ) => {
     try {
       // Use multiple redirect URLs to catch different scenarios
       const appUrl = getAppUrl();
       const redirectUrl = `${appUrl}/auth/verify`;
-      const fallbackUrl = `${appUrl}/auth/verification-handler`;
-
-      console.log("SignUp - Attempting to register user:", {
-        email,
-        redirectUrl,
-        fallbackUrl,
-        appUrl,
-        userData: { ...userData, password: "[HIDDEN]" },
-      });
 
       const { data, error } = await supabase.auth.signUp({
         email,
@@ -172,27 +184,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         },
       });
 
-      console.log("SignUp - Supabase response:", {
-        data: data
-          ? {
-              user: data.user
-                ? {
-                    id: data.user.id,
-                    email: data.user.email,
-                    email_confirmed_at: data.user.email_confirmed_at,
-                  }
-                : null,
-              session: data.session ? "present" : "null",
-            }
-          : null,
-        error: error ? { message: error.message, status: error.status } : null,
-      });
-
       if (error) {
         console.error("SignUp - Supabase error:", error);
         toast({
           title: "Sign Up Error",
-          description: error.message,
+          description: toUserFriendlyAuthError(error),
           variant: "destructive",
         });
         return { error };
@@ -201,10 +197,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       // For email confirmation flow, don't create profile immediately
       // Profile will be created after email verification
       if (data.user && !data.user.email_confirmed_at) {
-        console.log(
-          "SignUp - Email verification required for user:",
-          data.user.id
-        );
         toast({
           title: "Sign Up Successful",
           description:
@@ -212,7 +204,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
           duration: 8000,
         });
       } else if (data.user && data.user.email_confirmed_at) {
-        console.log("SignUp - Email already confirmed, creating profile");
         // If email is already confirmed (rare case), create profile immediately
         const profileData = {
           user_id: data.user.id,
@@ -240,8 +231,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       return { error: null };
     } catch (error) {
       console.error("SignUp - Unexpected error:", error);
-      const errorMessage =
-        error instanceof Error ? error.message : "An unexpected error occurred";
+      const errorMessage = toUserFriendlyAuthError(error);
       toast({
         title: "Sign Up Error",
         description: errorMessage,
@@ -283,7 +273,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
         return {
           error: new Error(
-            "Email verification required. Please check your email and verify your account before signing in."
+            "Email verification required. Please check your email and verify your account before signing in.",
           ),
         };
       }
@@ -295,8 +285,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
       return { error: null };
     } catch (error) {
-      const errorMessage =
-        error instanceof Error ? error.message : "An unexpected error occurred";
+      const errorMessage = toUserFriendlyAuthError(error);
       toast({
         title: "Sign In Error",
         description: errorMessage,
@@ -361,8 +350,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
       return { error: null };
     } catch (error) {
-      const errorMessage =
-        error instanceof Error ? error.message : "An unexpected error occurred";
+      const errorMessage = toUserFriendlyAuthError(error);
       toast({
         title: "Password Reset Error",
         description: errorMessage,
@@ -376,22 +364,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const resendVerification = async (email: string) => {
     try {
-      console.log("ResendVerification - Attempting to resend to:", email);
-      console.log(
-        "ResendVerification - Redirect URL:",
-        `${getAppUrl()}/auth/verify`
-      );
-
       const { error } = await supabase.auth.resend({
         type: "signup",
         email: email,
         options: {
           emailRedirectTo: `${getAppUrl()}/auth/verify`,
         },
-      });
-
-      console.log("ResendVerification - Supabase response:", {
-        error: error ? { message: error.message, status: error.status } : null,
       });
 
       if (error) {
@@ -414,8 +392,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       return { error: null };
     } catch (error) {
       console.error("ResendVerification - Unexpected error:", error);
-      const errorMessage =
-        error instanceof Error ? error.message : "An unexpected error occurred";
+      const errorMessage = toUserFriendlyAuthError(error);
       toast({
         title: "Error Sending Verification Email",
         description: errorMessage,
@@ -438,13 +415,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     resetPassword,
     resendVerification,
   };
-
-  console.log(
-    "AuthProvider: Rendering with loading:",
-    loading,
-    "user:",
-    !!user
-  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

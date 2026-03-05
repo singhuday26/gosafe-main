@@ -27,16 +27,6 @@ const EmailVerificationHandler = () => {
 
   useEffect(() => {
     const handleVerification = async () => {
-      console.log(
-        "EmailVerificationHandler - Current URL:",
-        window.location.href
-      );
-      console.log(
-        "EmailVerificationHandler - Location search:",
-        location.search
-      );
-      console.log("EmailVerificationHandler - Location hash:", location.hash);
-
       try {
         // Check URL parameters for auth tokens (from Supabase redirect)
         const urlParams = new URLSearchParams(location.search);
@@ -47,25 +37,8 @@ const EmailVerificationHandler = () => {
           urlParams.get("access_token") || hashParams.get("access_token");
         const refreshToken =
           urlParams.get("refresh_token") || hashParams.get("refresh_token");
-        const tokenType =
-          urlParams.get("token_type") || hashParams.get("token_type");
-        const expiresIn =
-          urlParams.get("expires_in") || hashParams.get("expires_in");
-        const type = urlParams.get("type") || hashParams.get("type");
-
-        console.log("EmailVerificationHandler - Extracted tokens:", {
-          accessToken: accessToken ? "[PRESENT]" : "[MISSING]",
-          refreshToken: refreshToken ? "[PRESENT]" : "[MISSING]",
-          tokenType,
-          expiresIn,
-          type,
-        });
 
         if (accessToken && refreshToken) {
-          console.log(
-            "EmailVerificationHandler - Setting session with extracted tokens"
-          );
-
           // Set the session using the tokens from the URL
           const { data, error } = await supabase.auth.setSession({
             access_token: accessToken,
@@ -80,10 +53,6 @@ const EmailVerificationHandler = () => {
           }
 
           if (data.user) {
-            console.log(
-              "EmailVerificationHandler - User verified:",
-              data.user.email
-            );
             setUserEmail(data.user.email || "");
             setVerificationState("success");
 
@@ -106,10 +75,6 @@ const EmailVerificationHandler = () => {
                 console.error(
                   "Error creating profile after verification:",
                   profileError
-                );
-              } else {
-                console.log(
-                  "EmailVerificationHandler - Profile created successfully"
                 );
               }
             } catch (profileCreateError) {

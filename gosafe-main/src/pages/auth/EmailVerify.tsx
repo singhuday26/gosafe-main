@@ -44,10 +44,6 @@ const EmailVerify = () => {
   useEffect(() => {
     const handleEmailVerification = async () => {
       try {
-        console.log("EmailVerify - Current URL:", window.location.href);
-        console.log("EmailVerify - Search params:", window.location.search);
-        console.log("EmailVerify - Hash:", window.location.hash);
-
         // First, check if we have auth tokens in the URL (from redirect)
         const urlParams = new URLSearchParams(window.location.search);
         const hashParams = new URLSearchParams(
@@ -60,8 +56,6 @@ const EmailVerify = () => {
           urlParams.get("refresh_token") || hashParams.get("refresh_token");
 
         if (accessToken && refreshToken) {
-          console.log("EmailVerify - Found auth tokens, setting session");
-
           // Set the session using the tokens from the URL
           const { data, error } = await supabase.auth.setSession({
             access_token: accessToken,
@@ -76,10 +70,6 @@ const EmailVerify = () => {
           }
 
           if (data.user) {
-            console.log(
-              "EmailVerify - User verified via tokens:",
-              data.user.email
-            );
             setUserEmail(data.user.email || "");
             setVerificationState("success");
 
@@ -134,12 +124,6 @@ const EmailVerify = () => {
         // If no tokens, try the traditional token_hash method
         const token_hash = searchParams.get("token_hash");
         const type = searchParams.get("type");
-
-        console.log(
-          "EmailVerify - Traditional verification - Token hash:",
-          token_hash
-        );
-        console.log("EmailVerify - Traditional verification - Type:", type);
 
         // If no token_hash, this might be a direct visit
         if (!token_hash || type !== "email") {

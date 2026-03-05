@@ -2,8 +2,25 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 
-const SUPABASE_URL = "https://bleswtkoafdljurmythi.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsZXN3dGtvYWZkbGp1cm15dGhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc4Mzk5NTUsImV4cCI6MjA3MzQxNTk1NX0.f_TLDmwTMavpSEfRqbvQRiLkgwrauX1GNrhcOkr2APE";
+const FALLBACK_SUPABASE_URL = "https://bleswtkoafdljurmythi.supabase.co";
+const FALLBACK_SUPABASE_PUBLISHABLE_KEY =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsZXN3dGtvYWZkbGp1cm15dGhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc4Mzk5NTUsImV4cCI6MjA3MzQxNTk1NX0.f_TLDmwTMavpSEfRqbvQRiLkgwrauX1GNrhcOkr2APE";
+
+const SUPABASE_URL =
+  import.meta.env.VITE_SUPABASE_URL || FALLBACK_SUPABASE_URL;
+const SUPABASE_PUBLISHABLE_KEY =
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+  FALLBACK_SUPABASE_PUBLISHABLE_KEY;
+
+if (
+  import.meta.env.PROD &&
+  (!import.meta.env.VITE_SUPABASE_URL ||
+    !import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY)
+) {
+  throw new Error(
+    "Missing required Supabase environment variables for production deployment."
+  );
+}
 
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
