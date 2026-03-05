@@ -162,11 +162,11 @@ class PoliceDashboardService {
           `
           *,
           digital_tourist_ids!inner(tourist_name, status)
-        `
+        `,
         )
         .gte(
           "timestamp",
-          date || new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+          date || new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
         );
 
       if (error) throw error;
@@ -185,7 +185,7 @@ class PoliceDashboardService {
             lat,
             lng,
             parseFloat(l.latitude.toString()),
-            parseFloat(l.longitude.toString())
+            parseFloat(l.longitude.toString()),
           );
           return distance <= 1000; // 1km radius
         });
@@ -203,8 +203,8 @@ class PoliceDashboardService {
             nearbyLocations.length > 10
               ? "high"
               : nearbyLocations.length > 5
-              ? "medium"
-              : "low",
+                ? "medium"
+                : "low",
           cluster_date: date || new Date().toISOString().split("T")[0],
           hourly_data: {},
           last_updated: new Date().toISOString(),
@@ -222,7 +222,7 @@ class PoliceDashboardService {
     lat1: number,
     lon1: number,
     lat2: number,
-    lon2: number
+    lon2: number,
   ): number {
     const R = 6371e3; // Earth's radius in meters
     const φ1 = (lat1 * Math.PI) / 180;
@@ -239,7 +239,7 @@ class PoliceDashboardService {
   }
 
   private mapMissingWorkflowToAlertStatus(
-    status: MissingWorkflowStatus
+    status: MissingWorkflowStatus,
   ): "active" | "responded" | "resolved" {
     if (status === "active") return "active";
     if (status === "investigating") return "responded";
@@ -247,7 +247,7 @@ class PoliceDashboardService {
   }
 
   private mapAlertStatusToMissingWorkflow(
-    status: "active" | "responded" | "resolved"
+    status: "active" | "responded" | "resolved",
   ): MissingWorkflowStatus {
     if (status === "active") return "active";
     if (status === "responded") return "investigating";
@@ -267,7 +267,7 @@ class PoliceDashboardService {
   private parseMissingPersonMessage(
     message: string | null,
     fallbackStatus: "active" | "responded" | "resolved",
-    fallbackId: string
+    fallbackId: string,
   ): {
     caseNumber: string;
     workflowStatus: MissingWorkflowStatus;
@@ -277,7 +277,7 @@ class PoliceDashboardService {
     const fallback = {
       caseNumber: `MP-${fallbackId.substring(0, 8)}`,
       workflowStatus: this.mapAlertStatusToMissingWorkflow(
-        fallbackStatus
+        fallbackStatus,
       ) as MissingWorkflowStatus,
       priority: "medium" as MissingPerson["priority_level"],
       description: message || "",
@@ -288,7 +288,7 @@ class PoliceDashboardService {
     }
 
     const match = message.match(
-      /^\[MISSING_PERSON\]\s+case=([^\s]+)\s+workflow=([^\s]+)\s+priority=([^\s]+)\s*\|\s*(.*)$/i
+      /^\[MISSING_PERSON\]\s+case=([^\s]+)\s+workflow=([^\s]+)\s+priority=([^\s]+)\s*\|\s*(.*)$/i,
     );
 
     if (!match) {
@@ -354,15 +354,15 @@ class PoliceDashboardService {
   }
 
   async createRiskZone(
-    riskZone: Omit<RiskZone, "id" | "incident_count" | "last_incident_date">
+    riskZone: Omit<RiskZone, "id" | "incident_count" | "last_incident_date">,
   ): Promise<RiskZone> {
     try {
       const geoFenceType =
         riskZone.risk_level === "critical" || riskZone.risk_level === "high"
           ? "danger"
           : riskZone.risk_level === "medium"
-          ? "restricted"
-          : "safe";
+            ? "restricted"
+            : "safe";
 
       const { data, error } = await supabase
         .from("geo_fences")
@@ -412,7 +412,7 @@ class PoliceDashboardService {
             timestamp
           )
         `,
-        { count: "exact" }
+        { count: "exact" },
       );
 
       // Apply filters
@@ -422,7 +422,7 @@ class PoliceDashboardService {
 
       if (filters?.search) {
         query = query.or(
-          `tourist_name.ilike.%${filters.search}%,aadhaar_number.ilike.%${filters.search}%`
+          `tourist_name.ilike.%${filters.search}%,aadhaar_number.ilike.%${filters.search}%`,
         );
       }
 
@@ -436,7 +436,7 @@ class PoliceDashboardService {
       if (filters?.offset) {
         query = query.range(
           filters.offset,
-          filters.offset + (filters.limit || 10) - 1
+          filters.offset + (filters.limit || 10) - 1,
         );
       }
 
@@ -478,7 +478,7 @@ class PoliceDashboardService {
               : undefined,
             active_alerts: alertsCount || 0,
           };
-        })
+        }),
       );
 
       return {
@@ -528,7 +528,7 @@ class PoliceDashboardService {
           *,
           digital_tourist_ids!inner(tourist_name)
         `,
-        { count: "exact" }
+        { count: "exact" },
       );
 
       // Apply filters
@@ -564,7 +564,7 @@ class PoliceDashboardService {
       if (filters?.offset) {
         query = query.range(
           filters.offset,
-          filters.offset + (filters.limit || 10) - 1
+          filters.offset + (filters.limit || 10) - 1,
         );
       }
 
@@ -582,7 +582,7 @@ class PoliceDashboardService {
           const alertTime = new Date(alert.timestamp);
           const responseTime = new Date(alert.updated_at);
           response_time = Math.round(
-            (responseTime.getTime() - alertTime.getTime()) / (1000 * 60)
+            (responseTime.getTime() - alertTime.getTime()) / (1000 * 60),
           );
         }
 
@@ -610,7 +610,7 @@ class PoliceDashboardService {
     }
   }
 
-  // Missing Persons and E-FIR Management (using sos_alerts with special metadata)
+  // Missing Persons and E-FIR Management
   async getMissingPersons(filters?: {
     status?: string;
     priority_level?: string;
@@ -619,88 +619,35 @@ class PoliceDashboardService {
     offset?: number;
   }): Promise<{ cases: MissingPerson[]; total: number }> {
     try {
-      let query = supabase.from("sos_alerts").select(
-        `
-          *,
-          digital_tourist_ids!inner(tourist_name)
-        `,
-        { count: "exact" }
-      );
+      let query = supabase
+        .from("missing_persons")
+        .select(`*, digital_tourist_ids!inner(tourist_name)`, {
+          count: "exact",
+        });
 
-      // Filter for missing person cases (special alert type)
-      query = query
-        .eq("alert_type", "other")
-        .ilike("message", "[MISSING_PERSON]%");
-
-      // Apply additional filters
-      if (filters?.status) {
-        query = query.eq(
-          "status",
-          this.mapMissingWorkflowToAlertStatus(filters.status as MissingWorkflowStatus)
-        );
+      if (filters?.status) query = query.eq("status", filters.status);
+      if (filters?.priority_level)
+        query = query.eq("priority_level", filters.priority_level);
+      if (filters?.assigned_officer_id)
+        query = query.eq("assigned_officer_id", filters.assigned_officer_id);
+      if (filters?.limit) query = query.limit(filters.limit);
+      if (filters?.offset && filters?.limit) {
+        query = query.range(filters.offset, filters.offset + filters.limit - 1);
       }
 
-      // Get total count
-      const { count } = await query;
-
-      // Apply pagination
-      if (filters?.limit) {
-        query = query.limit(filters.limit);
-      }
-      if (filters?.offset) {
-        query = query.range(
-          filters.offset,
-          filters.offset + (filters.limit || 10) - 1
-        );
-      }
-
-      const { data, error } = await query.order("timestamp", {
+      const { data, error, count } = await query.order("created_at", {
         ascending: false,
       });
-
       if (error) throw error;
 
-      // Process data to match MissingPerson interface
-      const processedData = (data || [])
-        .map((alert): MissingPerson => {
-          const parsed = this.parseMissingPersonMessage(
-            alert.message,
-            alert.status as "active" | "responded" | "resolved",
-            alert.id
-          );
+      const cases: MissingPerson[] = (data || []).map((row) => ({
+        ...row,
+        tourist_name: (
+          row as typeof row & { digital_tourist_ids?: { tourist_name: string } }
+        ).digital_tourist_ids?.tourist_name,
+      }));
 
-          return {
-            id: alert.id,
-            tourist_id: alert.tourist_id,
-            reported_by_user_id: "system", // Default since we don't have this data
-            case_number: parsed.caseNumber,
-            status: parsed.workflowStatus,
-            last_known_location: {
-              lat: alert.latitude,
-              lng: alert.longitude,
-              address: alert.address || "Unknown location",
-              timestamp: alert.timestamp,
-            },
-            last_contact_time: alert.timestamp,
-            missing_since: alert.timestamp,
-            description: parsed.description,
-            emergency_contacts: {},
-            priority_level: parsed.priority,
-            efir_generated: false,
-            created_at: alert.created_at,
-            updated_at: alert.updated_at,
-            tourist_name: (alert as DatabaseAlert).digital_tourist_ids
-              ?.tourist_name,
-          };
-        })
-        .filter((item) =>
-          filters?.status ? item.status === filters.status : true
-        );
-
-      return {
-        cases: processedData,
-        total: filters?.status ? processedData.length : count || 0,
-      };
+      return { cases, total: count || 0 };
     } catch (error) {
       console.error("Error fetching missing persons:", error);
       return { cases: [], total: 0 };
@@ -711,65 +658,46 @@ class PoliceDashboardService {
     caseData: Omit<
       MissingPerson,
       "id" | "case_number" | "efir_generated" | "created_at" | "updated_at"
-    >
+    >,
   ): Promise<MissingPerson> {
     try {
-      const caseNumber = `MP-${Date.now().toString().slice(-8)}`;
-      const workflowStatus = (caseData.status || "active") as MissingWorkflowStatus;
-      const alertStatus = this.mapMissingWorkflowToAlertStatus(workflowStatus);
-      const message = this.buildMissingPersonMessage({
-        caseNumber,
-        workflowStatus,
-        priority: caseData.priority_level || "medium",
-        description: caseData.description || "No description",
-      });
+      const { data: authData } = await supabase.auth.getUser();
+      const reportedById = authData?.user?.id || caseData.reported_by_user_id;
 
-      // Create as special SOS alert
+      const { data: caseNumResult } = await supabase.rpc(
+        "generate_case_number",
+      );
+      const caseNumber =
+        (caseNumResult as string) ||
+        `MP${new Date().getFullYear()}-${Date.now().toString().slice(-6)}`;
+
       const { data, error } = await supabase
-        .from("sos_alerts")
+        .from("missing_persons")
         .insert([
           {
             tourist_id: caseData.tourist_id,
-            latitude: caseData.last_known_location.lat,
-            longitude: caseData.last_known_location.lng,
-            address: caseData.last_known_location.address,
-            alert_type: "other",
-            status: alertStatus,
-            message,
-            blockchain_hash: await this.generateBlockchainHash({
-              tourist_id: caseData.tourist_id,
-              timestamp: new Date().toISOString(),
-              type: "missing_person",
-            }),
+            reported_by_user_id: reportedById,
+            case_number: caseNumber,
+            status: caseData.status || "active",
+            last_known_location: caseData.last_known_location,
+            last_contact_time: caseData.last_contact_time,
+            missing_since: caseData.missing_since,
+            description: caseData.description,
+            circumstances: caseData.circumstances,
+            physical_description: caseData.physical_description,
+            clothing_description: caseData.clothing_description,
+            personal_belongings: caseData.personal_belongings,
+            emergency_contacts: caseData.emergency_contacts || [],
+            assigned_officer_id: caseData.assigned_officer_id,
+            priority_level: caseData.priority_level || "medium",
+            efir_generated: false,
           },
         ])
         .select()
         .single();
 
       if (error) throw error;
-
-      // Convert back to MissingPerson format
-      return {
-        id: data.id,
-        tourist_id: data.tourist_id,
-        reported_by_user_id: caseData.reported_by_user_id,
-        case_number: caseNumber,
-        status: workflowStatus,
-        last_known_location: {
-          lat: data.latitude,
-          lng: data.longitude,
-          address: data.address || "Unknown location",
-          timestamp: data.timestamp,
-        },
-        last_contact_time: caseData.last_contact_time,
-        missing_since: caseData.missing_since,
-        description: caseData.description,
-        emergency_contacts: caseData.emergency_contacts,
-        priority_level: caseData.priority_level,
-        efir_generated: false,
-        created_at: data.created_at,
-        updated_at: data.updated_at,
-      };
+      return data as unknown as MissingPerson;
     } catch (error) {
       console.error("Error creating missing person case:", error);
       throw error;
@@ -777,13 +705,13 @@ class PoliceDashboardService {
   }
 
   private async generateBlockchainHash(
-    data: Record<string, unknown>
+    data: Record<string, unknown>,
   ): Promise<string> {
     const { data: hash, error } = await supabase.rpc(
       "generate_blockchain_hash",
       {
         data: JSON.stringify(data),
-      }
+      },
     );
 
     if (error) {
@@ -800,49 +728,32 @@ class PoliceDashboardService {
     generated_at: string;
   }> {
     try {
-      // Get the missing person case details
-      const { data: alert, error: alertError } = await supabase
-        .from("sos_alerts")
-        .select(
-          `
-          *,
-          digital_tourist_ids!inner(*)
-        `
-        )
-        .eq("id", missingPersonId)
-        .single();
-
-      if (alertError) throw alertError;
-
-      // Generate E-FIR data
-      const efirData = {
-        efir_number: `EFIR-${Date.now()}-${missingPersonId.substring(0, 8)}`,
-        case_details: {
-          case_number: `MP-${missingPersonId.substring(0, 8)}`,
-          tourist_details: alert.digital_tourist_ids,
-          incident_details: {
-            location: {
-              latitude: alert.latitude,
-              longitude: alert.longitude,
-              address: alert.address,
-            },
-            timestamp: alert.timestamp,
-            description: alert.message,
-          },
-          blockchain_hash: alert.blockchain_hash,
+      const { data: efirData, error } = await supabase.rpc(
+        "generate_efir_data",
+        {
+          missing_person_id: missingPersonId,
         },
-        generated_at: new Date().toISOString(),
-      };
+      );
 
-      // Update the alert to mark E-FIR as generated
+      if (error) throw error;
+
+      const typedData = efirData as Record<string, unknown>;
+      const efirNumber = typedData.efir_number as string;
+
       await supabase
-        .from("sos_alerts")
+        .from("missing_persons")
         .update({
-          message: `${alert.message} | E-FIR Generated: ${efirData.efir_number}`,
+          efir_generated: true,
+          efir_number: efirNumber,
+          efir_data: efirData,
         })
         .eq("id", missingPersonId);
 
-      return efirData;
+      return {
+        efir_number: efirNumber,
+        case_details: typedData,
+        generated_at: new Date().toISOString(),
+      };
     } catch (error) {
       console.error("Error generating E-FIR:", error);
       throw error;
@@ -850,38 +761,30 @@ class PoliceDashboardService {
   }
 
   async addCaseUpdate(
-    update: Omit<CaseUpdate, "id" | "created_at">
+    update: Omit<CaseUpdate, "id" | "created_at">,
   ): Promise<CaseUpdate> {
     try {
-      // For now, create a simple log entry using geo_fences as a log table
+      const { data: authData } = await supabase.auth.getUser();
+      const updatedById = authData?.user?.id || update.updated_by_user_id;
+
       const { data, error } = await supabase
-        .from("geo_fences")
+        .from("case_updates")
         .insert([
           {
-            name: `[CASE_UPDATE] ${update.title}`,
-            type: "restricted",
+            missing_person_case_id: update.missing_person_case_id,
+            updated_by_user_id: updatedById,
+            update_type: update.update_type,
+            title: update.title,
             description: update.description,
-            coordinates: [],
+            location: update.location || null,
+            evidence_files: update.evidence_files || null,
           },
         ])
         .select()
         .single();
 
       if (error) throw error;
-
-      // Convert to CaseUpdate format
-      return {
-        id: data.id,
-        missing_person_case_id: update.missing_person_case_id,
-        updated_by_user_id: update.updated_by_user_id,
-        update_type: update.update_type,
-        title: update.title,
-        description: update.description,
-        location: update.location,
-        evidence_files: update.evidence_files,
-        created_at: data.created_at,
-        updated_by_name: update.title,
-      };
+      return data as unknown as CaseUpdate;
     } catch (error) {
       console.error("Error adding case update:", error);
       throw error;
@@ -890,9 +793,14 @@ class PoliceDashboardService {
 
   async getCaseUpdates(missingPersonCaseId: string): Promise<CaseUpdate[]> {
     try {
-      // For now, return empty array since we don't have a proper case_updates table
-      // In a real implementation, you'd want to create a proper case_updates table
-      return [];
+      const { data, error } = await supabase
+        .from("case_updates")
+        .select("*")
+        .eq("missing_person_case_id", missingPersonCaseId)
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+      return (data || []) as unknown as CaseUpdate[];
     } catch (error) {
       console.error("Error fetching case updates:", error);
       return [];
@@ -906,7 +814,7 @@ class PoliceDashboardService {
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "tourist_locations" },
-        callback
+        callback,
       )
       .subscribe();
   }
@@ -916,8 +824,8 @@ class PoliceDashboardService {
       .channel("missing_persons")
       .on(
         "postgres_changes",
-        { event: "*", schema: "public", table: "sos_alerts" },
-        callback
+        { event: "*", schema: "public", table: "missing_persons" },
+        callback,
       )
       .subscribe();
   }
@@ -928,7 +836,7 @@ class PoliceDashboardService {
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "sos_alerts" },
-        callback
+        callback,
       )
       .subscribe();
   }
@@ -960,17 +868,19 @@ class PoliceDashboardService {
           .select("*", { count: "exact", head: true })
           .eq("status", "active"),
         supabase
-          .from("sos_alerts")
+          .from("missing_persons")
           .select("*", { count: "exact", head: true })
-          .eq("alert_type", "other")
-          .ilike("message", "[MISSING_PERSON]%"), // Missing persons
-        supabase.from("geo_fences").select("*", { count: "exact", head: true }),
+          .in("status", ["active", "investigating"]),
+        supabase
+          .from("risk_zones")
+          .select("*", { count: "exact", head: true })
+          .eq("active", true),
         supabase
           .from("sos_alerts")
           .select("*", { count: "exact", head: true })
           .gte(
             "timestamp",
-            new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+            new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
           ),
         supabase
           .from("sos_alerts")

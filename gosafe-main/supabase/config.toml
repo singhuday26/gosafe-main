@@ -1,4 +1,4 @@
-project_id = "bleswtkoafdljurmythi"
+project_id = "darzmuvgmekodqvysoug"
 
 [functions.ai-chat]
 verify_jwt = false
@@ -7,4 +7,7 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.emergency-notifications]
+verify_jwt = false
+
+[functions.geofencing]
 verify_jwt = false
