@@ -1,0 +1,306 @@
+{
+  "nav": {
+    "signIn": "Se Connecter",
+    "signOut": "Se Déconnecter",
+    "dashboard": "Tableau de Bord"
+  },
+  "home": {
+    "badge": "Smart India Hackathon 2025 • Énoncé du Problème 25002",
+    "title": {
+      "line1": "Système de Surveillance",
+      "line2": "de Sécurité Touristique Intelligent"
+    },
+    "description": "Surveillance de sécurité alimentée par IA avec IDs numériques blockchain, géo-clôture en temps réel et réponse d'urgence instantanée pour des expériences touristiques sûres dans le nord-est de l'Inde.",
+    "buttons": {
+      "tourist": "Portail Touriste",
+      "authority": "Panneau des Autorités"
+    },
+    "cards": {
+      "tourist_registration": {
+        "title": "Inscription Touriste",
+        "description": "Inscrivez-vous en tant que touriste et obtenez un accès instantané aux fonctionnalités de sécurité et à l'assistance d'urgence",
+        "button_authenticated": "S'inscrire Maintenant",
+        "button_unauthenticated": "Se Connecter pour S'inscrire"
+      },
+      "authority_access": {
+        "title": "Accès des Autorités",
+        "description": "La police et les officiels du tourisme peuvent surveiller les touristes et répondre aux incidents dans les états du nord-est",
+        "button": "Connexion des Autorités"
+      },
+      "admin_panel": {
+        "title": "Panneau d'Administration",
+        "description": "Les administrateurs système peuvent gérer les zones, les analyses et la configuration du système pour toute la région",
+        "button": "Accès Administrateur"
+      }
+    }
+  },
+  "features": {
+    "badge": "Fonctionnalités Principales",
+    "title": "Écosystème de Sécurité Complet",
+    "description": "Exploitant une technologie de pointe pour assurer la sécurité touristique grâce à une surveillance proactive et des capacités de réponse instantanée dans le nord-est de l'Inde.",
+    "list": {
+      "digitalId": {
+        "title": "ID Numérique Blockchain",
+        "description": "Identification touristique sécurisée et inviolable avec validation de voyage"
+      },
+      "geoFencing": {
+        "title": "Géo-clôture Intelligente",
+        "description": "Surveillance de localisation alimentée par IA avec alertes de zone de sécurité"
+      },
+      "sos": {
+        "title": "SOS d'Urgence",
+        "description": "Système d'alerte instantané avec partage de localisation en temps réel"
+      },
+      "authority": {
+        "title": "Panneau des Autorités",
+        "description": "Système complet de surveillance et de réponse aux incidents"
+      }
+    },
+    "dashboard": {
+      "digital-id": {
+        "title": "ID Numérique Touristique",
+        "description": "ID touristique vérifiable soutenu par blockchain (temporaire)."
+      },
+      "sos": {
+        "title": "SOS et Urgences",
+        "description": "SOS multi-déclencheur avec capture de contexte et escalade multi-canal."
+      },
+      "geo-fencing": {
+        "title": "Géo-clôture Intelligente",
+        "description": "Surveillance de localisation alimentée par IA avec alertes de zone de sécurité."
+      },
+      "real-time": {
+        "title": "Surveillance en Temps Réel",
+        "description": "Suivi en direct et notifications instantanées pour une sécurité renforcée."
+      },
+      "ai-chatbot": {
+        "title": "Assistant IA",
+        "description": "Support intelligent 24/7 et conseils d'urgence."
+      },
+      "iot-wearables": {
+        "title": "Dispositifs IoT Portables",
+        "description": "Dispositifs intelligents pour surveillance continue de la santé et de la sécurité."
+      },
+      "efir": {
+        "title": "FIR Électronique",
+        "description": "Système numérique de rapport d'incident et de gestion de cas."
+      },
+      "multilingual": {
+        "title": "Support Multilingue",
+        "description": "Support pour plus de 70 langues incluant toutes les langues du nord-est de l'Inde."
+      },
+      "privacy-security": {
+        "title": "Confidentialité et Sécurité",
+        "description": "Chiffrement de bout en bout et gestion des données axée sur la confidentialité."
+      },
+      "admin-settings": {
+        "title": "Paramètres Administrateur",
+        "description": "Outils complets de configuration et de gestion du système."
+      },
+      "learn_more": "En savoir plus"
+    }
+  },
+  "stats": {
+    "activeTourists": {
+      "label": "Touristes Actifs",
+      "value": "12 458",
+      "trend": "+15%"
+    },
+    "safetyScore": {
+      "label": "Score de Sécurité",
+      "value": "94,2%",
+      "trend": "+2,1%"
+    },
+    "responseTime": {
+      "label": "Temps de Réponse",
+      "value": "< 3 min",
+      "trend": "-8%"
+    },
+    "incidentsResolved": {
+      "label": "Incidents Résolus",
+      "value": "1 247",
+      "trend": "+12%"
+    }
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "success": "Succès",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "save": "Sauvegarder",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "back": "Retour",
+    "next": "Suivant",
+    "submit": "Soumettre",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "refresh": "Actualiser"
+  },
+  "navigation": {
+    "home": "Accueil",
+    "register": "S'inscrire",
+    "dashboard": "Tableau de bord",
+    "login": "Se connecter",
+    "logout": "Se déconnecter"
+  },
+  "tourist": {
+    "dashboard": {
+      "title": "Tableau de bord Touriste",
+      "safety_score": "Score de Sécurité",
+      "current_location": "Localisation Actuelle",
+      "sos_alert": "Alerte SOS",
+      "emergency_contacts": "Contacts d'Urgence",
+      "quick_actions": "Actions Rapides",
+      "device_status": "État de l'Appareil",
+      "nearby_zones": "Zones Proches",
+      "recent_activities": "Activités Récentes"
+    },
+    "registration": {
+      "title": "Inscription Touriste",
+      "personal_info": "Informations Personnelles",
+      "trip_info": "Informations du Voyage",
+      "emergency_contacts": "Contacts d'Urgence",
+      "tourist_name": "Nom Complet",
+      "aadhaar_number": "Numéro Aadhaar",
+      "passport_number": "Numéro de Passeport",
+      "trip_itinerary": "Itinéraire du Voyage",
+      "contact_name": "Nom du Contact",
+      "relationship": "Relation",
+      "phone_number": "Numéro de Téléphone",
+      "email": "Adresse Email"
+    },
+    "sos": {
+      "panic": "Panique",
+      "medical": "Urgence Médicale",
+      "security": "Problème de Sécurité",
+      "other": "Autre Urgence",
+      "alert_sent": "Alerte SOS envoyée!",
+      "alert_active": "Alerte SOS Active",
+      "location_shared": "Votre localisation est partagée avec les autorités"
+    }
+  },
+  "authority": {
+    "dashboard": {
+      "title": "Tableau de bord Autorité",
+      "overview": "Aperçu",
+      "tourists": "Touristes",
+      "alerts": "Alertes",
+      "map_view": "Vue Carte",
+      "active_tourists": "Touristes Actifs",
+      "active_alerts": "Alertes SOS Actives",
+      "resolved_today": "Résolus Aujourd'hui",
+      "avg_response_time": "Temps de Réponse Moyen"
+    },
+    "login": {
+      "title": "Connexion Autorité",
+      "authority_id": "ID Autorité",
+      "password": "Mot de passe",
+      "invalid_credentials": "Identifiants invalides"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Tableau de bord Admin",
+      "system_overview": "Aperçu du Système",
+      "user_management": "Gestion des Utilisateurs",
+      "security_logs": "Journaux de Sécurité",
+      "system_health": "Santé du Système"
+    }
+  },
+  "map": {
+    "legend": "Légende de la Carte",
+    "active_tourists": "Touristes Actifs",
+    "sos_alerts": "Alertes SOS",
+    "offline": "Hors ligne",
+    "safe_zones": "Zones Sûres",
+    "restricted": "Zones Restreintes",
+    "danger_zones": "Zones Dangereuses",
+    "initialize_map": "Initialiser Carte Interactive",
+    "mapbox_token": "Token Public Mapbox",
+    "get_token": "Obtenez votre token sur mapbox.com"
+  },
+  "geofence": {
+    "safe": "Zone Sûre",
+    "restricted": "Zone Restreinte",
+    "danger": "Zone Dangereuse",
+    "entered": "Entré dans {{type}}",
+    "exited": "Sorti de {{type}}"
+  },
+  "notifications": {
+    "sos_created": "Alerte SOS créée avec succès",
+    "location_updated": "Localisation mise à jour",
+    "id_verified": "ID Digital vérifié avec succès",
+    "id_generated": "ID Digital Touriste généré avec succès",
+    "alert_resolved": "Alerte résolue avec succès"
+  },
+  "auth": {
+    "description": "Accès sécurisé à votre tableau de bord de sécurité",
+    "sign_up": "S'inscrire",
+    "email": "Adresse Email",
+    "email_placeholder": "Entrez votre email",
+    "password": "Mot de Passe",
+    "password_placeholder": "Entrez votre mot de passe",
+    "confirm_password": "Confirmer le Mot de Passe",
+    "confirm_password_placeholder": "Confirmez votre mot de passe",
+    "full_name": "Nom Complet",
+    "full_name_placeholder": "Entrez votre nom complet",
+    "phone_number": "Numéro de Téléphone",
+    "phone_placeholder": "Entrez votre numéro de téléphone",
+    "role": "Rôle",
+    "select_role": "Sélectionnez votre rôle",
+    "tourist": "Touriste",
+    "authority": "Autorité",
+    "admin": "Administrateur",
+    "organization": "Organisation",
+    "organization_placeholder": "Entrez votre organisation",
+    "forgot_password": "Mot de passe oublié ?",
+    "send_reset_email": "Envoyer l'email de réinitialisation",
+    "passwords_dont_match": "Les mots de passe ne correspondent pas"
+  },
+  "footer": {
+    "title": "Sécurité Touristique Intelligente",
+    "subtitle": "Ministère du Tourisme et des Affaires Intérieures • Smart India Hackathon 2025",
+    "description": "Protéger les touristes dans les Sept États Sœurs et le Sikkim",
+    "sections": {
+      "government_resources": {
+        "title": "Ressources Gouvernementales",
+        "links": {
+          "incredible_india": "Inde Incroyable",
+          "ministry_tourism": "Ministère du Tourisme",
+          "ministry_home_affairs": "Ministère des Affaires Intérieures"
+        }
+      },
+      "northeast_tourism": {
+        "title": "Tourisme du Nord-Est",
+        "links": {
+          "assam_tourism": "Tourisme d'Assam",
+          "arunachal_tourism": "Tourisme d'Arunachal",
+          "meghalaya_tourism": "Tourisme de Meghalaya",
+          "manipur_tourism": "Tourisme de Manipur"
+        }
+      },
+      "emergency_services": {
+        "title": "Services d'Urgence",
+        "links": {
+          "police": "📞 Police : 100",
+          "ambulance": "🚑 Ambulance : 108",
+          "tourist_helpline": "🚨 Ligne d'aide Touriste : 1363",
+          "emergency": "🆘 Urgence : 112"
+        }
+      },
+      "support": {
+        "title": "Support",
+        "links": {
+          "help_center": "Centre d'Aide",
+          "contact_us": "Nous Contacter",
+          "privacy_policy": "Politique de Confidentialité",
+          "terms_of_service": "Conditions de Service"
+        }
+      }
+    },
+    "problem_statement": "ID Énoncé du Problème : 25002",
+    "copyright": "© 2025 Portail de Sécurité Touristique Intelligent. Développé pour Smart India Hackathon 2025."
+  }
+}

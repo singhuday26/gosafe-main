@@ -1,0 +1,336 @@
+{
+  "nav": {
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "dashboard": "Dashboard"
+  },
+  "home": {
+    "badge": "Smart India Hackathon 2025 • Problem Statement 25002",
+    "title": {
+      "line1": "Smart Tourist Safety",
+      "line2": "Monitoring System"
+    },
+    "description": "AI-powered safety monitoring with blockchain digital IDs, real-time geo-fencing, and instant emergency response for secure tourism experiences in North East India.",
+    "buttons": {
+      "tourist": "Tourist Portal",
+      "authority": "Authority Dashboard"
+    },
+    "cards": {
+      "tourist_registration": {
+        "title": "Tourist Registration",
+        "description": "Register yourself as a tourist and get instant access to safety features and emergency assistance",
+        "button_authenticated": "Register Now",
+        "button_unauthenticated": "Sign Up to Register"
+      },
+      "authority_access": {
+        "title": "Authority Access",
+        "description": "Police and tourism officials can monitor tourists and respond to incidents across NE states",
+        "button": "Authority Login"
+      },
+      "admin_panel": {
+        "title": "Admin Panel",
+        "description": "System administrators can manage zones, analytics, and system configuration for the entire region",
+        "button": "Admin Access"
+      }
+    }
+  },
+  "features": {
+    "badge": "Core Features",
+    "title": "Comprehensive Safety Ecosystem",
+    "description": "Leveraging cutting-edge technology to ensure tourist safety through proactive monitoring and instant response capabilities across North East India.",
+    "list": {
+      "digitalId": {
+        "title": "Blockchain Digital ID",
+        "description": "Secure, tamper-proof tourist identification with trip validation"
+      },
+      "geoFencing": {
+        "title": "Smart Geo-Fencing",
+        "description": "AI-powered location monitoring with safety zone alerts"
+      },
+      "sos": {
+        "title": "Emergency SOS",
+        "description": "Instant alert system with real-time location sharing"
+      },
+      "authority": {
+        "title": "Authority Dashboard",
+        "description": "Comprehensive monitoring and incident response system"
+      }
+    },
+    "dashboard": {
+      "digital-id": {
+        "title": "Digital Tourist ID",
+        "description": "Blockchain-backed verifiable tourist ID (temporary)."
+      },
+      "sos": {
+        "title": "SOS & Emergency",
+        "description": "Multi-trigger SOS with context capture and multi-channel escalation."
+      },
+      "geo-fencing": {
+        "title": "Smart Geo-Fencing",
+        "description": "AI-powered location monitoring with safety zone alerts."
+      },
+      "real-time": {
+        "title": "Real-time Monitoring",
+        "description": "Live tracking and instant notifications for enhanced safety."
+      },
+      "ai-chatbot": {
+        "title": "AI Assistant",
+        "description": "24/7 intelligent support and emergency guidance."
+      },
+      "iot-wearables": {
+        "title": "IoT Wearables",
+        "description": "Smart devices for continuous health and safety monitoring."
+      },
+      "efir": {
+        "title": "Electronic FIR",
+        "description": "Digital incident reporting and case management system."
+      },
+      "multilingual": {
+        "title": "Multilingual Support",
+        "description": "Support for 70+ languages including all Northeast Indian languages."
+      },
+      "privacy-security": {
+        "title": "Privacy & Security",
+        "description": "End-to-end encryption and privacy-first data handling."
+      },
+      "admin-settings": {
+        "title": "Admin Settings",
+        "description": "Comprehensive system configuration and management tools."
+      },
+      "learn_more": "Learn more"
+    }
+  },
+  "stats": {
+    "activeTourists": {
+      "label": "Active Tourists",
+      "value": "12,458",
+      "trend": "+15%"
+    },
+    "safetyScore": {
+      "label": "Safety Score",
+      "value": "94.2%",
+      "trend": "+2.1%"
+    },
+    "responseTime": {
+      "label": "Response Time",
+      "value": "< 3 min",
+      "trend": "-8%"
+    },
+    "incidentsResolved": {
+      "label": "Incidents Resolved",
+      "value": "1,247",
+      "trend": "+12%"
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit",
+    "search": "Search",
+    "filter": "Filter",
+    "refresh": "Refresh"
+  },
+  "navigation": {
+    "home": "Home",
+    "register": "Register",
+    "dashboard": "Dashboard",
+    "login": "Login",
+    "logout": "Logout"
+  },
+  "tourist": {
+    "dashboard": {
+      "title": "Tourist Dashboard",
+      "safety_score": "Safety Score",
+      "current_location": "Current Location",
+      "sos_alert": "SOS Alert",
+      "emergency_contacts": "Emergency Contacts",
+      "quick_actions": "Quick Actions",
+      "device_status": "Device Status",
+      "nearby_zones": "Nearby Zones",
+      "recent_activities": "Recent Activities"
+    },
+    "registration": {
+      "title": "Tourist Registration",
+      "personal_info": "Personal Information",
+      "trip_info": "Trip Information",
+      "emergency_contacts": "Emergency Contacts",
+      "tourist_name": "Full Name",
+      "aadhaar_number": "Aadhaar Number",
+      "passport_number": "Passport Number",
+      "trip_itinerary": "Trip Itinerary",
+      "contact_name": "Contact Name",
+      "relationship": "Relationship",
+      "phone_number": "Phone Number",
+      "email": "Email Address"
+    },
+    "sos": {
+      "panic": "Panic",
+      "medical": "Medical Emergency",
+      "security": "Security Issue",
+      "other": "Other Emergency",
+      "alert_sent": "SOS alert has been sent!",
+      "alert_active": "SOS Alert Active",
+      "location_shared": "Your location is being shared with authorities"
+    }
+  },
+  "authority": {
+    "dashboard": {
+      "title": "Authority Dashboard",
+      "overview": "Overview",
+      "tourists": "Tourists",
+      "alerts": "Alerts",
+      "map_view": "Map View",
+      "active_tourists": "Active Tourists",
+      "active_alerts": "Active SOS Alerts",
+      "resolved_today": "Resolved Today",
+      "avg_response_time": "Avg Response Time"
+    },
+    "login": {
+      "title": "Authority Login",
+      "authority_id": "Authority ID",
+      "password": "Password",
+      "invalid_credentials": "Invalid credentials"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Admin Dashboard",
+      "system_overview": "System Overview",
+      "user_management": "User Management",
+      "security_logs": "Security Logs",
+      "system_health": "System Health"
+    }
+  },
+  "map": {
+    "legend": "Map Legend",
+    "active_tourists": "Active Tourists",
+    "sos_alerts": "SOS Alerts",
+    "offline": "Offline",
+    "safe_zones": "Safe Zones",
+    "restricted": "Restricted Areas",
+    "danger_zones": "Danger Zones",
+    "initialize_map": "Initialize Interactive Map",
+    "mapbox_token": "Mapbox Public Token",
+    "get_token": "Get your token from mapbox.com"
+  },
+  "geofence": {
+    "safe": "Safe Zone",
+    "restricted": "Restricted Area",
+    "danger": "Danger Zone",
+    "entered": "Entered {{type}}",
+    "exited": "Exited {{type}}"
+  },
+  "notifications": {
+    "sos_created": "SOS alert created successfully",
+    "location_updated": "Location updated",
+    "id_verified": "Digital ID verified successfully",
+    "id_generated": "Digital Tourist ID generated successfully",
+    "alert_resolved": "Alert resolved successfully"
+  },
+  "auth": {
+    "description": "Secure access to your safety dashboard",
+    "sign_up": "Sign Up",
+    "email": "Email Address",
+    "email_placeholder": "Enter your email",
+    "password": "Password",
+    "password_placeholder": "Enter your password",
+    "confirm_password": "Confirm Password",
+    "confirm_password_placeholder": "Confirm your password",
+    "full_name": "Full Name",
+    "full_name_placeholder": "Enter your full name",
+    "phone_number": "Phone Number",
+    "phone_placeholder": "Enter your phone number",
+    "role": "Role",
+    "select_role": "Select your role",
+    "tourist": "Tourist",
+    "authority": "Authority",
+    "admin": "Administrator",
+    "organization": "Organization",
+    "organization_placeholder": "Enter your organization",
+    "forgot_password": "Forgot Password?",
+    "send_reset_email": "Send Reset Email",
+    "passwords_dont_match": "Passwords don't match"
+  },
+  "chatbot": {
+    "title": "GoSafe Assistant",
+    "openChat": "Open Chat Assistant",
+    "closeChat": "Close Chat",
+    "clearChat": "Clear Chat",
+    "placeholder": "Type your message...",
+    "offline": "Offline",
+    "offlineWarning": "You are offline. For emergencies, use the SOS button directly.",
+    "error": "Sorry, I encountered an error. Please try again.",
+    "sosButton": "Emergency SOS",
+    "welcome": {
+      "tourist": "Hi! I'm your GoSafe assistant. I can help with safety tips, emergency procedures, and local guidance. How can I assist you today?",
+      "authority": "Hello! I'm here to help you monitor alerts, coordinate responses, and manage tourist safety. What do you need assistance with?",
+      "admin": "Welcome! I can help with system overview, analytics, and platform management. How can I assist you?"
+    },
+    "actions": {
+      "sos": "Emergency SOS",
+      "showId": "Show Digital ID",
+      "callEmergency": "Call Emergency",
+      "navigate": "Show on Map",
+      "findSafeZone": "Find Safe Zone",
+      "contactAuthorities": "Contact Authorities"
+    },
+    "responses": {
+      "emergency": "I've detected you might need emergency help. Please use the SOS button for immediate assistance.",
+      "safety": "For your safety, I recommend staying in well-lit, populated areas and keeping emergency contacts handy.",
+      "location": "I can help you find safe routes and nearby assistance. Would you like me to show your location on the map?",
+      "offline": "You appear to be offline. For emergencies, please use the SOS button or contact emergency services directly at 112."
+    }
+  },
+  "footer": {
+    "title": "Smart Tourist Safety",
+    "subtitle": "Ministry of Tourism & Home Affairs • Smart India Hackathon 2025",
+    "description": "Protecting tourists across the Seven Sister States and Sikkim",
+    "sections": {
+      "government_resources": {
+        "title": "Government Resources",
+        "links": {
+          "incredible_india": "Incredible India",
+          "ministry_tourism": "Ministry of Tourism",
+          "ministry_home_affairs": "Ministry of Home Affairs"
+        }
+      },
+      "northeast_tourism": {
+        "title": "Northeast Tourism",
+        "links": {
+          "assam_tourism": "Assam Tourism",
+          "arunachal_tourism": "Arunachal Tourism",
+          "meghalaya_tourism": "Meghalaya Tourism",
+          "manipur_tourism": "Manipur Tourism"
+        }
+      },
+      "emergency_services": {
+        "title": "Emergency Services",
+        "links": {
+          "police": "📞 Police: 100",
+          "ambulance": "🚑 Ambulance: 108",
+          "tourist_helpline": "🚨 Tourist Helpline: 1363",
+          "emergency": "🆘 Emergency: 112"
+        }
+      },
+      "support": {
+        "title": "Support",
+        "links": {
+          "help_center": "Help Center",
+          "contact_us": "Contact Us",
+          "privacy_policy": "Privacy Policy",
+          "terms_of_service": "Terms of Service"
+        }
+      }
+    },
+    "problem_statement": "Problem Statement ID: 25002",
+    "copyright": "© 2025 Smart Tourist Safety Portal. Developed for Smart India Hackathon 2025."
+  }
+}

@@ -1,0 +1,450 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smart Tourist Safety Portal Design System - SIH 2025 */
+
+@layer base {
+  :root {
+    /* Core Colors - Professional Tourism & Safety Theme */
+    --background: 210 20% 98%;
+    --foreground: 222 84% 5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 84% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 84% 5%;
+
+    /* Primary - Trust & Technology Blue */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 217 91% 55%;
+
+    /* Secondary - Professional Blue */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    /* Tourism Green */
+    --tourism: 152 69% 31%;
+    --tourism-foreground: 0 0% 100%;
+
+    /* Safety/Alert Colors */
+    --safety: 142 76% 36%;
+    --safety-foreground: 0 0% 100%;
+    --warning: 45 93% 47%;
+    --warning-foreground: 0 0% 100%;
+    --danger: 0 84% 60%;
+    --danger-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* North East India Themed Colors (Additive) */
+    --ne-tea-brown: 20 34% 56%; /* #A9746E - Assam Tea Brown */
+    --ne-mist-gray: 164 22% 87%; /* #DDE6E4 - Meghalaya Mist Gray */
+    --ne-sunset-orange: 35 100% 48%; /* #F57C00 - Nagaland Sunset Orange */
+    --ne-forest-green: 122 39% 49%; /* #4CAF50 - Arunachal Green */
+    --ne-sky-blue: 204 91% 41%; /* #0288D1 - Sikkim Sky Blue */
+    --ne-maroon: 350 42% 40%; /* #8E3B46 - Manipur Maroon */
+
+    /* NE Semantic Colors */
+    --ne-primary: var(--ne-tea-brown);
+    --ne-accent: var(--ne-sunset-orange);
+    --ne-soft: var(--ne-mist-gray);
+
+    /* Gradients - Enhanced with NE Colors */
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(var(--primary)),
+      hsl(217 91% 45%)
+    );
+    --gradient-tourism: linear-gradient(
+      135deg,
+      hsl(var(--tourism)),
+      hsl(152 69% 25%)
+    );
+    --gradient-safety: linear-gradient(
+      135deg,
+      hsl(var(--safety)),
+      hsl(142 76% 30%)
+    );
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(var(--ne-sky-blue)) 0%,
+      hsl(var(--ne-forest-green)) 100%
+    );
+    --gradient-card: linear-gradient(
+      145deg,
+      hsl(0 0% 100%) 0%,
+      hsl(var(--ne-mist-gray)) 100%
+    );
+
+    /* North East Themed Gradients */
+    --gradient-ne-hero: linear-gradient(
+      135deg,
+      hsl(var(--ne-sky-blue)) 0%,
+      hsl(var(--ne-forest-green)) 50%,
+      hsl(var(--ne-tea-brown)) 100%
+    );
+    --gradient-ne-hills: linear-gradient(
+      180deg,
+      hsl(var(--ne-sky-blue) / 0.2) 0%,
+      hsl(var(--ne-forest-green) / 0.3) 100%
+    );
+    --gradient-ne-tea: linear-gradient(
+      135deg,
+      hsl(var(--ne-tea-brown)) 0%,
+      hsl(var(--ne-maroon)) 100%
+    );
+    --gradient-ne-mist: linear-gradient(
+      135deg,
+      hsl(var(--ne-mist-gray)) 0%,
+      hsl(0 0% 100%) 100%
+    );
+    --gradient-ne-tribal: linear-gradient(
+      90deg,
+      hsl(var(--ne-sunset-orange) / 0.1) 0%,
+      hsl(var(--ne-forest-green) / 0.1) 25%,
+      hsl(var(--ne-tea-brown) / 0.1) 50%,
+      hsl(var(--ne-maroon) / 0.1) 75%,
+      hsl(var(--ne-sky-blue) / 0.1) 100%
+    );
+
+    /* Shadows - Enhanced with NE Colors */
+    --shadow-soft: 0 2px 10px -2px hsl(var(--primary) / 0.1);
+    --shadow-medium: 0 4px 20px -4px hsl(var(--primary) / 0.15);
+    --shadow-strong: 0 8px 30px -8px hsl(var(--primary) / 0.2);
+    --shadow-emergency: 0 4px 20px -4px hsl(var(--danger) / 0.3);
+
+    /* NE Themed Shadows */
+    --shadow-ne-soft: 0 2px 10px -2px hsl(var(--ne-tea-brown) / 0.15);
+    --shadow-ne-medium: 0 4px 20px -4px hsl(var(--ne-tea-brown) / 0.2);
+    --shadow-ne-glow: 0 0 20px hsl(var(--ne-sunset-orange) / 0.3);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-ne: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5% 26%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5% 96%;
+    --sidebar-accent-foreground: 240 6% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  .dark {
+    --background: 222 84% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 84% 5%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 84% 5%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 65%;
+    --primary-foreground: 222 47% 11%;
+    --primary-hover: 217 91% 70%;
+
+    --secondary: 217 33% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --tourism: 152 69% 35%;
+    --safety: 142 76% 40%;
+    --warning: 45 93% 52%;
+    --danger: 0 84% 65%;
+
+    --muted: 217 33% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 18%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 217 91% 65%;
+
+    /* North East Colors - Dark Mode Adjustments */
+    --ne-tea-brown: 20 34% 65%; /* Lighter for dark mode */
+    --ne-mist-gray: 164 22% 25%; /* Darker for dark mode */
+    --ne-sunset-orange: 35 100% 55%; /* Slightly brighter */
+    --ne-forest-green: 122 39% 55%; /* Slightly brighter */
+    --ne-sky-blue: 204 91% 50%; /* Slightly brighter */
+    --ne-maroon: 350 42% 50%; /* Slightly brighter */
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(var(--primary)),
+      hsl(217 91% 50%)
+    );
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(var(--ne-sky-blue)) 0%,
+      hsl(var(--ne-forest-green)) 100%
+    );
+    --gradient-card: linear-gradient(
+      145deg,
+      hsl(222 84% 5%) 0%,
+      hsl(var(--ne-mist-gray)) 100%
+    );
+    --gradient-ne-hero: linear-gradient(
+      135deg,
+      hsl(var(--ne-sky-blue)) 0%,
+      hsl(var(--ne-forest-green)) 50%,
+      hsl(var(--ne-tea-brown)) 100%
+    );
+
+    --sidebar-background: 240 6% 10%;
+    --sidebar-foreground: 240 5% 96%;
+    --sidebar-primary: 217 91% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4% 16%;
+    --sidebar-accent-foreground: 240 5% 96%;
+    --sidebar-border: 240 4% 16%;
+    --sidebar-ring: 217 91% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  /* Utility Classes */
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-tourism {
+    background: var(--gradient-tourism);
+  }
+
+  .gradient-safety {
+    background: var(--gradient-safety);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  /* North East Themed Utility Classes */
+  .gradient-ne-hero {
+    background: var(--gradient-ne-hero);
+  }
+
+  .gradient-ne-hills {
+    background: var(--gradient-ne-hills);
+  }
+
+  .gradient-ne-tea {
+    background: var(--gradient-ne-tea);
+  }
+
+  .gradient-ne-mist {
+    background: var(--gradient-ne-mist);
+  }
+
+  .gradient-ne-tribal {
+    background: var(--gradient-ne-tribal);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+
+  .shadow-strong {
+    box-shadow: var(--shadow-strong);
+  }
+
+  .shadow-emergency {
+    box-shadow: var(--shadow-emergency);
+  }
+
+  .shadow-ne-soft {
+    box-shadow: var(--shadow-ne-soft);
+  }
+
+  .shadow-ne-medium {
+    box-shadow: var(--shadow-ne-medium);
+  }
+
+  .shadow-ne-glow {
+    box-shadow: var(--shadow-ne-glow);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+
+  .transition-ne {
+    transition: var(--transition-ne);
+  }
+
+  /* North East Themed Interactive Elements */
+  .ne-button-primary {
+    @apply bg-ne-tea-brown text-white hover:bg-ne-maroon transition-ne rounded-lg px-6 py-3 font-medium shadow-ne-soft hover:shadow-ne-medium;
+  }
+
+  .ne-card {
+    @apply bg-white/90 backdrop-blur-sm border border-ne-mist-gray/50 rounded-xl shadow-ne-soft hover:shadow-ne-medium transition-ne;
+  }
+
+  .ne-tribal-border {
+    position: relative;
+  }
+
+  .ne-tribal-border::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-ne-tribal);
+    border-radius: inherit;
+    padding: 2px;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: xor;
+  }
+
+  /* Emergency pulse animation */
+  @keyframes emergency-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 hsl(var(--danger) / 0.7);
+    }
+    50% {
+      box-shadow: 0 0 0 10px hsl(var(--danger) / 0);
+    }
+  }
+
+  .emergency-pulse {
+    animation: emergency-pulse 2s infinite;
+  }
+
+  /* Safety score animations */
+  @keyframes safety-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 5px hsl(var(--safety) / 0.5);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(var(--safety) / 0.8);
+    }
+  }
+
+  .safety-glow {
+    animation: safety-glow 3s ease-in-out infinite;
+  }
+}
+
+/* Emergency SOS Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-red {
+  0%,
+  100% {
+    background-color: rgb(239 68 68 / 0.1);
+    border-color: rgb(239 68 68 / 0.2);
+  }
+  50% {
+    background-color: rgb(239 68 68 / 0.2);
+    border-color: rgb(239 68 68 / 0.3);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.5s ease-out forwards;
+}
+
+.animate-pulse-red {
+  animation: pulse-red 2s infinite;
+}
+
+/* Status indicator animations */
+.status-completed {
+  background-color: rgb(34 197 94 / 0.1);
+  border-color: rgb(34 197 94 / 0.2);
+  animation: fade-in 0.3s ease-out;
+}
+
+.status-pending {
+  background-color: rgb(245 158 11 / 0.1);
+  border-color: rgb(245 158 11 / 0.2);
+  animation: pulse 2s infinite;
+}
+
+.status-failed {
+  background-color: rgb(239 68 68 / 0.1);
+  border-color: rgb(239 68 68 / 0.2);
+  animation: fade-in 0.3s ease-out;
+}
